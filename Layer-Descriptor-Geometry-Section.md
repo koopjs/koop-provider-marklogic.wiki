@@ -37,6 +37,18 @@ And the following XPath will be used to select the point geometry data
   "coordinateSystem" : "wgs84|wgs84/double|etrs89|etrs89/double|raw|raw/double"
 }
 ```
+When this format is specified, the following geospatial query will be used
+```
+const geojson = require('/MarkLogic/geospatial/geogml');
+geogml.geospatialQuery(regions, ["coordinate-system=" + coordinateSystem]);
+```
+See <https://docs.marklogic.com/geogml.geospatialQuery> for more details.
+
+And the following XPath will be used to select the point geometry data
+```
+//Q{http://www.opengis.net/gml/3.2}Point/Q{http://www.opengis.net/gml/3.2}pos/xs:string()
+```
+
 ## KML
 ```
 "geometry" : {
@@ -78,7 +90,7 @@ See <https://docs.marklogic.com/geojson.geospatialQuery> for more details.
 
 And the following XPath will be used to select the point geometry data
 ```
-//geometry
+TBD
 ```
 
 
