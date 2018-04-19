@@ -16,6 +16,19 @@ The layer descriptor can have a `geometry` property with one of the following co
   "coordinateSystem" : "wgs84|wgs84/double|etrs89|etrs89/double|raw|raw/double"
 }
 ```
+
+When this format is specified, the following geospatial query will be used
+```
+const geojson = require('/MarkLogic/geospatial/geojson');
+geojson.geospatialQuery(regions, ["coordinate-system=" + coordinateSystem]);
+```
+See <https://docs.marklogic.com/geojson.geospatialQuery> for more details.
+
+And the following XPath will be used to select the point geometry data
+```
+//geometry
+```
+
 ## GML
 ```
 "geometry" : {
