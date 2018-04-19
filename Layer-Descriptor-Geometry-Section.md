@@ -69,7 +69,18 @@ And the following XPath will be used to select the point geometry data
   "coordinateSystem" : "wgs84|wgs84/double|etrs89|etrs89/double|raw|raw/double"
 }
 ```
-When the `format` is set to "any", the following query will be used 
+When this format is specified, the following geospatial query will be used
+```
+const geo = require('/MarkLogic/geospatial/geospatial');
+geo.geospatialQuery(regions, ["coordinate-system=" + coordinateSystem]);
+```
+See <https://docs.marklogic.com/geojson.geospatialQuery> for more details.
+
+And the following XPath will be used to select the point geometry data
+```
+//geometry
+```
+
 
 ## Custom
 If the geospatial data is not in one of the above common formats, use the "custom" type and list the index(es) that should be used.
