@@ -113,14 +113,16 @@ If the geospatial data is not in one of the above common formats, use the "custo
         "pointFormat" : "point|lon-lat-point"
       }
     ],
-    "elementChild" : {
-      "parentNamespaceUri" : "",
-      "parentLocalname" : "location",
-      "namespaceUri" : "",
-      "localname" : "point",
-      "coordinateSystem" : "wgs84",
-      "pointFrmat" : "point"
-    },
+    "elementChild" : [
+      {
+        "parentNamespaceUri" : "",
+        "parentLocalname" : "location",
+        "namespaceUri" : "",
+        "localname" : "point",
+        "coordinateSystem" : "wgs84",
+        "pointFrmat" : "point"
+      }
+    ],
     "elementPair" : [
       {
         "parentNamespaceUi": "",
