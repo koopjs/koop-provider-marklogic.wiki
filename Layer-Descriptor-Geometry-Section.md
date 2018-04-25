@@ -34,6 +34,7 @@ And the following XPath will be used to select the point geometry data
 "geometry" : {
   "type" : "Point",
   "format" : "gml",
+  "pointFormat" : "point|long-lat-point",
   "coordinateSystem" : "wgs84|wgs84/double|etrs89|etrs89/double|raw|raw/double"
 }
 ```
