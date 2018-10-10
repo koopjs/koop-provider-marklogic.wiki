@@ -4,5 +4,4 @@
 1. ./gradlew -PenvironmentName=unittest installConnector
 1. ./gradlew -PfsConfig=test -PenvironmentName=example installServices
 1. ./gradlew -PenvironmentName=unittest loadExampleData
-1. ./gradlew -PenvironmentName=unittest configureKoopForUnittests
-1. ./gradlew -PenvironmentName=unittest runKoop
+1. ./gradlew -PenvironmentName=unittest configureKoop runKoop
