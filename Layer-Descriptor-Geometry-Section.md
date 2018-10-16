@@ -2,6 +2,26 @@ In order to configure the connector to work with geospatial data in different fo
 
 > Note: The only coordinate system currently supported is "wgs84" or "wgs84/double" as Koop requires the results to be in WGS84 so additional logic will be required to translate from the other coordinate reference systems.
 
+Geometry data are used for two purposes: 1) Limiting the features that are returned when a client uses a geometry to query for features and, 2) Returning the geometry part of the features to clients.
+
+To support this, the connector uses the `geometry` property of each layer descriptor to determine what indexes to use to query as well as how to "extract" the geometry data to return. The `geometry` property is made up of the following properties:
+```
+"geometry" : {
+  "type" : "<Point|Polygon>",
+  "format" : "<geojson|wkt|gml|kml|rss|mcgm|custom|any|cts>", // The format of the geometry data the connector must deal with
+  "coordinateSystem" : "wgs84",
+  "source" : {     
+    "xpath" : "<the XPath to the geometry data that should be extracted from the document>"
+    OR
+    "column" : "<the column in the result row that is a string containing the serialized geometry>"
+    "format" : "<geojson|wkt|gml|kml|rss|mcgm|custom|any|cts>", // Optional: If the format of geometry data that will be extracted is different than the indexed format, override it using format at this level
+  },
+  "indexes" : {
+    // The indexes that should be used to query for features. See below for more details.
+  }
+}
+``` 
+
 # Point Data
 
 The layer descriptor can have a `geometry` property with one of the following configurations. The `type` should be set to "Point" for documents with single or multiple points.
