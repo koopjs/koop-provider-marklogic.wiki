@@ -20,4 +20,4 @@ Edit `gradle-example-connector.properties` and set the admin username and passwo
 * See the layer 0 descriptor: http://localhost:9080/marklogic/GDeltExample/FeatureServer/0
 * Query layer 0 for the first 5 features: http://localhost:9080/marklogic/GDeltExample/FeatureServer/0/query?resultRecordCount=5
 * Query layer 0 for the count of features: http://localhost:9080/marklogic/GDeltExample/FeatureServer/0/query?returnCountOnly=true
-* Query layer 0 for the count of features where the "domain" is "indiatimes.com": [http://localhost:9080/marklogic/GDeltExample/FeatureServer/0/query?returnCountOnly=true&where=domain='indiatimes.com']
+* Query layer 0 for the count of features where the "domain" is "indiatimes.com": (http://localhost:9080/marklogic/GDeltExample/FeatureServer/0/query?returnCountOnly=true&where=domain='indiatimes.com')
