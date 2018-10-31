@@ -165,7 +165,11 @@ Default roles and users are created during configuration. These roles can grant 
 # Basic Authentication Passthrough Switch
 When Basic Authentication is used to send user credentials to the NodeJS service, that information may be forwarded to the MarkLogic application server by setting the "koopMlAuthenticationForwarding" property to true in your gradle-<env>.properties file.
 ### Example
+        koopMlAuthenticationForwarding=false
+
 # MarkLogic Authentication Type Switch
 The type of authorization used to connect to MarkLogic may be specified with the "koopMlAuthenticationType" property in your gradle-<env>.properties file.
 ### Nota Bene
+The gradle tasks are currently configured to use Digest authentication when connecting to MarkLogic. If you change the authentication of the MarkLogic application server, you will need to update your gradle files.
 ### Examples
+        koopMlAuthenticationType=basic
