@@ -1,7 +1,7 @@
 # Data Sources Array
 Data sources may now be specified as an array of either views or SPARQL queries. Note that the original method of specifying the view(s) is still valid.
 ## Specification
-The dataSources element should be at the top-level of a layer definition in the Service Descriptor. This should be used in place of the "schema", "view" and "joins" elements. It should be an array of objects describing each view or SPARQL query. Each dataSource object must include a "source" element with a value of either "view" or "sparql". Additionally, the first datasource should NOT contain a "joinOn" element, but each subsequent view/query must have a "joinOn" element.
+The dataSources element should be at the top-level of a layer definition in the Service Descriptor. This should be used in place of the "schema", "view" and "joins" elements. It should be an array of dataSource objects describing each view or SPARQL query. Each dataSource object must include a "source" element with a value of either "view" or "sparql". Additionally, the first datasource should not contain a "joinOn" element, but each subsequent view/query must have a "joinOn" element.
 ## Examples
 ### - Single View
       "dataSources" : [
@@ -79,7 +79,7 @@ SPARQL queries may be used as data sources.
 * If it is the main dataSource, it must be in the "dataSources" array element.
 * The value of the "source" element must be "sparql".
 * It must contain a "query" element for which the value is the SPARQL query.
-* It must contain a "fields" element containing values for each field to be returned.
+* It must contain a "fields" element containing elements for each field to be returned.
 ### Example - With a joinOn.
         {
           "source" : "sparql",
@@ -93,9 +93,27 @@ SPARQL queries may be used as data sources.
             "sparql_url" : { "scalarType" : "string" }
           }
         }
+### Example Result
+        fields	
+                0	
+                        name	"OBJECTID"
+                        type	"esriFieldTypeOID"
+                        alias	"OBJECTID"
+                        sqlType	"sqlTypeOther"
+                        domain	null
+                        defaultValue	null
+                        length	8
+                1	
+                        name	"urlpubtimedate"
+                        type	"esriFieldTypeDate"
+                        alias	"pubtime"
+                        sqlType	"sqlTypeOther"
+                        domain	null
+                        defaultValue	null
+                        length	36
 
 # Add Alias Fields
-An alias maybe included in field definitions. The alias will then be included in the field descriptors of the results.
+An alias may be included in field definitions. The alias will then be included in the field descriptors of the results.
 ### Example - In this example, the "alias" value of the field descriptions returned with the results will be updated for each of the fields except "OBJECTID". 
           "fields": {
             "OBJECTID" : { "scalarType" : "string" },
@@ -171,5 +189,6 @@ When Basic Authentication is used to send user credentials to the NodeJS service
 The type of authorization used to connect to MarkLogic may be specified with the "koopMlAuthenticationType" property in your gradle-<env>.properties file.
 ### Nota Bene
 The gradle tasks are currently configured to use Digest authentication when connecting to MarkLogic. If you change the authentication of the MarkLogic application server, you will need to update your gradle files.
+        mlRestAuthentication=BASIC fzz  bvcXCZx
 ### Examples
         koopMlAuthenticationType=basic
