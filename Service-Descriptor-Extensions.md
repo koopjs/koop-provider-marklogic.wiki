@@ -1,7 +1,7 @@
 # Data Sources Array
 Data sources may now be specified as an array of either views or SPARQL queries. Note that the original method of specifying the view(s) is still valid.
 ## Specification
-The dataSources element should be at the top-level of a layer definition in the Service Descriptor. This should be used in place of the "schema", "view" and "joins" elements. It should be an array of objects describing each view or SPARQL query. The first of which should NOT contain a "joinOn" element, but each subsequent view/query must have a "joinOn" element.
+The dataSources element should be at the top-level of a layer definition in the Service Descriptor. This should be used in place of the "schema", "view" and "joins" elements. It should be an array of objects describing each view or SPARQL query. Each dataSource object must include a "source" element with a value of either "view" or "sparql". Additionally, the first datasource should NOT contain a "joinOn" element, but each subsequent view/query must have a "joinOn" element.
 ## Examples
 ### - Single View
       "dataSources" : [
@@ -72,16 +72,80 @@ The dataSources element should be at the top-level of a layer definition in the 
           }
         }
       ]
-# SPARQL Views
+
+# SPARQL Queries
+SPARQL queries may be used as data sources.
 ## Specification
-## Examples
-### Including as a the base view - either using the dataSources array or not.
+* If it is the main dataSource, it must be in the "dataSources" array element.
+* The value of the "source" element must be "sparql".
+* It must contain a "query" element for which the value is the SPARQL query.
+* It must contain a "fields" element containing values for each field to be returned.
+## Example - With a joinOn.
+        {
+          "source" : "sparql",
+          "query" : "select ?OBJECT_ID ?sparql_url WHERE { ?OBJECT_ID <http://marklogic.com/objectid> ?sparql_url . }",
+          "joinOn" : {
+            "left" : "url",
+            "right" : "sparql_url"
+          },
+          "fields" : {
+            "OBJECT_ID" : { "scalarType" : "string" },
+            "sparql_url" : { "scalarType" : "string" }
+          }
+        }
+
 # Add Alias Fields
 An alias maybe included in field definitions. The alias will then be included in the field descriptors of the results.
-## Example
+## Example - In this example, the "alias" value of the field descriptions returned with the results will be updated for each of the fields except "OBJECTID". 
+          "fields": {
+            "OBJECTID" : { "scalarType" : "string" },
+            "urlpubtimedate" : {
+              "scalarType" : "string",
+              "alias": "pubtime"
+            },
+            "urlpubdate" : {
+              "scalarType" : "string",
+              "alias": "pubdate"
+            },
+            "name": {
+              "scalarType": "string",
+              "alias": "Location"
+            },
+            "url": {
+              "scalarType": "string",
+              "alias": "doc_url"
+            }
+          }
+
 # Included Fields
 A subset of fields per view may be specified to limit the fields in the result set. If this element is included, only the fields listed in the array will be included in the results. If this element is not included, all fields will be included.
-## Example
+## Example - In this example, the results will only include the "OBJECTID", "urlpubtimedate" fields from the "Article" view (other views/queries are unaffected).
+        {
+          "source": "view",
+          "schema": "GDeltGKG",
+          "view": "Article",
+          "fields": {
+            "OBJECTID" : { "scalarType" : "string" },
+            "urlpubtimedate" : {
+              "scalarType" : "string",
+              "alias": "pubtime"
+            },
+            "urlpubdate" : {
+              "scalarType" : "string",
+              "alias": "pubdate"
+            },
+            "name": {
+              "scalarType": "string",
+              "alias": "Location"
+            },
+            "url": {
+              "scalarType": "string",
+              "alias": "doc_url"
+            }
+          },
+          "includeFields": ["OBJECTID", "urlpubtimedate"]
+        }
+
 # Role-Based Access Control
 Default roles and users are created during configuration. These roles can grant the right to read the Service Descriptors and therefore to use the service and/or the right to update the Service Descriptors. It also makes the default collection for Service Descriptors ("http://marklogic.com/feature-services") a protected collection. Please see [Security](https://github.com/koopjs/koop-provider-marklogic/wiki/Security) for more information.
 ## Protected Collection
