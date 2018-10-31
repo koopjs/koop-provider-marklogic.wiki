@@ -80,7 +80,7 @@ SPARQL queries may be used as data sources.
 * The value of the "source" element must be "sparql".
 * It must contain a "query" element for which the value is the SPARQL query.
 * It must contain a "fields" element containing values for each field to be returned.
-## Example - With a joinOn.
+### Example - With a joinOn.
         {
           "source" : "sparql",
           "query" : "select ?OBJECT_ID ?sparql_url WHERE { ?OBJECT_ID <http://marklogic.com/objectid> ?sparql_url . }",
@@ -96,7 +96,7 @@ SPARQL queries may be used as data sources.
 
 # Add Alias Fields
 An alias maybe included in field definitions. The alias will then be included in the field descriptors of the results.
-## Example - In this example, the "alias" value of the field descriptions returned with the results will be updated for each of the fields except "OBJECTID". 
+### Example - In this example, the "alias" value of the field descriptions returned with the results will be updated for each of the fields except "OBJECTID". 
           "fields": {
             "OBJECTID" : { "scalarType" : "string" },
             "urlpubtimedate" : {
@@ -119,7 +119,7 @@ An alias maybe included in field definitions. The alias will then be included in
 
 # Included Fields
 A subset of fields per view may be specified to limit the fields in the result set. If this element is included, only the fields listed in the array will be included in the results. If this element is not included, all fields will be included.
-## Example - In this example, the results will only include the "OBJECTID", "urlpubtimedate" fields from the "Article" view (other views/queries are unaffected).
+### Example - In this example, the results will only include the "OBJECTID", "urlpubtimedate" fields from the "Article" view (other views/queries are unaffected).
         {
           "source": "view",
           "schema": "GDeltGKG",
@@ -149,12 +149,23 @@ A subset of fields per view may be specified to limit the fields in the result s
 # Role-Based Access Control
 Default roles and users are created during configuration. These roles can grant the right to read the Service Descriptors and therefore to use the service and/or the right to update the Service Descriptors. It also makes the default collection for Service Descriptors ("http://marklogic.com/feature-services") a protected collection. Please see [Security](https://github.com/koopjs/koop-provider-marklogic/wiki/Security) for more information.
 ## Protected Collection
+* "http://marklogic.com/feature-services" - Only users with the "esri-connector-writer" role may add to or update documents in this collection
 ## Roles
+* esri-connector-reader - May read Service Descriptors and execute the service.
+* esri-connector-writer - May update Service Descriptors.
+## Currently Unused Roles - These are not currently used, but available for convenience and future use.
+* esri-connector-nobody
+* esri-connector-admin
+* esri-connector-internal
 ## Users
+* esri-connector-reader - A default user with the "esri-connector-reader" role.
+* esri-connector-writer - A default user with the "esri-connector-writer" role.
+* esri-connector-admin - A default user with the "esri-connector-writer" role. Currently unused.
+
 # Basic Authentication Passthrough Switch
 When Basic Authentication is used to send user credentials to the NodeJS service, that information may be forwarded to the MarkLogic application server by setting the "koopMlAuthenticationForwarding" property to true in your gradle-<env>.properties file.
-## Example
+### Example
 # MarkLogic Authentication Type Switch
 The type of authorization used to connect to MarkLogic may be specified with the "koopMlAuthenticationType" property in your gradle-<env>.properties file.
-## Catch
-## Examples
+### Nota Bene
+### Examples
