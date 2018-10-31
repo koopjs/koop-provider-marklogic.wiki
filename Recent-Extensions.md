@@ -93,24 +93,6 @@ SPARQL queries may be used as data sources.
             "sparql_url" : { "scalarType" : "string" }
           }
         }
-### Example Result
-        fields	
-                0	
-                        name	"OBJECTID"
-                        type	"esriFieldTypeOID"
-                        alias	"OBJECTID"
-                        sqlType	"sqlTypeOther"
-                        domain	null
-                        defaultValue	null
-                        length	8
-                1	
-                        name	"urlpubtimedate"
-                        type	"esriFieldTypeDate"
-                        alias	"pubtime"
-                        sqlType	"sqlTypeOther"
-                        domain	null
-                        defaultValue	null
-                        length	36
 
 # Add Alias Fields
 An alias may be included in field definitions. The alias will then be included in the field descriptors of the results.
@@ -134,6 +116,24 @@ An alias may be included in field definitions. The alias will then be included i
               "alias": "doc_url"
             }
           }
+### Example Result
+        fields	
+                0	
+                        name	"OBJECTID"
+                        type	"esriFieldTypeOID"
+                        alias	"OBJECTID"
+                        sqlType	"sqlTypeOther"
+                        domain	null
+                        defaultValue	null
+                        length	8
+                1	
+                        name	"urlpubtimedate"
+                        type	"esriFieldTypeDate"
+                        alias	"pubtime"
+                        sqlType	"sqlTypeOther"
+                        domain	null
+                        defaultValue	null
+                        length	36
 
 # Included Fields
 A subset of fields per view may be specified to limit the fields in the result set. If this element is included, only the fields listed in the array will be included in the results. If this element is not included, all fields will be included.
