@@ -136,7 +136,7 @@ An alias may be included in field definitions. The alias will then be included i
                         length	36
 
 # Included Fields
-A subset of fields per view may be specified to limit the fields in the result set. If this element is included, only the fields listed in the array will be included in the results. If this element is not included, all fields will be included.
+A subset of fields (per view) may be specified to limit the fields in the result set. If this element is included, only the fields listed in the array will be included in the results. If this element is not included, all fields will be included.
 ### Example - In this example, the results will only include the "OBJECTID", "urlpubtimedate" fields from the "Article" view (other views/queries are unaffected).
         {
           "source": "view",
@@ -165,12 +165,12 @@ A subset of fields per view may be specified to limit the fields in the result s
         }
 
 # Role-Based Access Control
-Default roles and users are created during configuration. These roles can grant the right to read the Service Descriptors and therefore to use the service and/or the right to update the Service Descriptors. It also makes the default collection for Service Descriptors ("http://marklogic.com/feature-services") a protected collection. Please see [Security](https://github.com/koopjs/koop-provider-marklogic/wiki/Security) for more information.
+Default roles and users are created during configuration. These roles can grant the right to read the Service Descriptors and therefore to use the service and/or the right to update the Service Descriptors. It also makes the default collection for Service Descriptors ("http://marklogic.com/feature-services") a protected collection. Please see the page on [Security](https://github.com/koopjs/koop-provider-marklogic/wiki/Security) for more information.
 ## Protected Collection
 * "http://marklogic.com/feature-services" - Only users with the "esri-connector-writer" role may add to or update documents in this collection
 ## Roles
 * esri-connector-reader - May read Service Descriptors and execute the service.
-* esri-connector-writer - May update Service Descriptors.
+* esri-connector-writer - May create and update Service Descriptors.
 ## Currently Unused Roles - These are not currently used, but available for convenience and future use.
 * esri-connector-nobody
 * esri-connector-admin
@@ -181,14 +181,14 @@ Default roles and users are created during configuration. These roles can grant 
 * esri-connector-admin - A default user with the "esri-connector-writer" role. Currently unused.
 
 # Basic Authentication Passthrough Switch
-When Basic Authentication is used to send user credentials to the NodeJS service, that information may be forwarded to the MarkLogic application server by setting the "koopMlAuthenticationForwarding" property to true in your gradle-<env>.properties file.
+When Basic Authentication is used to send user credentials to the NodeJS service, that information may be forwarded to the MarkLogic application server by setting the "koopMlAuthenticationForwarding" property to true in your gradle-[env].properties file.
 ### Example
-        koopMlAuthenticationForwarding=false
+        koopMlAuthenticationForwarding=true
 
 # MarkLogic Authentication Type Switch
-The type of authorization used to connect to MarkLogic may be specified with the "koopMlAuthenticationType" property in your gradle-<env>.properties file.
+By The type of authorization used to connect to MarkLogic may be specified with the "koopMlAuthenticationType" property in your gradle-[env].properties file.
 ### Nota Bene
-The gradle tasks are currently configured to use Digest authentication when connecting to MarkLogic. If you change the authentication of the MarkLogic application server, you will need to update your gradle files.
-        mlRestAuthentication=BASIC fzz  bvcXCZx
+The gradle tasks are currently configured to use Digest authentication when connecting to MarkLogic. If you change the authentication of the MarkLogic application server, you will need to update your gradle files. For example,
+        mlRestAuthentication=basic
 ### Examples
         koopMlAuthenticationType=basic
