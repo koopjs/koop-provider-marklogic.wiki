@@ -1,4 +1,4 @@
-If you want to run Koop and the MarkLogic Koop provider as a Linux systemd process so it stays running on your server, use the following instructions.
+If you want to run Koop and the MarkLogic Koop provider as a Linux systemd process so it stays running on your server, use the following instructions. The instructions assume that you have Node.js installed on the system and in the path.
 
 ## Configure the process
 Use sudo to create `/etc/systemd/system/ml-esri.service` and add the following to the file
