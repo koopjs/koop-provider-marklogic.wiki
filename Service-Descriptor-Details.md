@@ -1,0 +1,1 @@
+Add details about service descriptors. How they are used, what each field means, etc.
