@@ -1,3 +1,5 @@
+After installing the connector, the following describes the basic steps required to expose your data as features via a feature service:
+
 1.	Load the data that you want into MarkLogic – This could be done via a DHF-based application or as a standalone dataset (not a data integration use case)
     1. GeoJSON is the easiest to deal with
     1. MarkLogic supports other formats as well: https://docs.marklogic.com/guide/search-dev/geospatial#id_77391
